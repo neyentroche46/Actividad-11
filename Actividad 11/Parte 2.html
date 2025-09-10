@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño Responsivo con Flexbox</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+        }
+        
+        .description {
+            color: #7f8c8d;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .caja {
+            background: lightseagreen;
+            padding: 5%;
+            font-size: 2vw;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+        
+        .caja:nth-child(2) {
+            background: #3498db;
+        }
+        
+        .caja:nth-child(3) {
+            background: #9b59b6;
+        }
+        
+        .caja:nth-child(4) {
+            background: #e74c3c;
+        }
+        
+        .caja:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .info-panel {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .instructions ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .instructions li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .instructions li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            display: inline-block;
+            width: 1.5em;
+            font-size: 1.2rem;
+        }
+        
+        .code-example {
+            background: #2d3436;
+            color: #dfe6e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+        
+        .current-info {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 1.2rem;
+        }
+        
+        .size-display {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #f1c40f;
+            margin-top: 5px;
+        }
+        
+        /* Responsive design - Pantallas pequeñas */
+        @media (max-width: 768px) {
+            .flex-container {
+                flex-direction: column;
+            }
+            
+            .caja {
+                font-size: 4vw;
+                min-width: 100%;
+            }
+            
+            .current-layout::after {
+                content: "Columnas (apilado vertical)";
+            }
+        }
+        
+        /* Responsive design - Pantallas grandes */
+        @media (min-width: 769px) {
+            .flex-container {
+                flex-direction: row;
+            }
+            
+            .caja {
+                font-size: 2vw;
+            }
+            
+            .current-layout::after {
+                content: "Filas (disposición horizontal)";
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Diseño Responsivo con Flexbox</h1>
+            <p class="description">
+                Este ejemplo muestra cómo crear un diseño responsivo utilizando flexbox. Las cajas se reorganizan automáticamente según el tamaño de la pantalla.
+            </p>
+        </header>
+        
+        <div class="info-panel">
+            <h2>Características del diseño responsivo</h2>
+            <p>En este diseño, el texto utiliza unidades relativas (vw) para escalar suavemente según el ancho de la ventana, y flexbox para reorganizar la disposición de los elementos.</p>
+            
+            <div class="current-info">
+                <p>Disposición actual: <span class="current-layout"></span></p>
+                <p>Ancho de ventana: <span id="window-width" class="size-display">0</span>px</p>
+            </div>
+        </div>
+        
+        <div class="flex-container">
+            <div class="caja">
+                <h3>Desarrollo Web</h3>
+                <p>Creación de sitios y aplicaciones web modernas</p>
+            </div>
+            
+            <div class="caja">
+                <h3>Diseño Responsivo</h3>
+                <p>Adaptación a diferentes dispositivos y tamaños de pantalla</p>
+            </div>
+            
+            <div class="caja">
+                <h3>Experiencia de Usuario</h3>
+                <p>Diseño centrado en la usabilidad y accesibilidad</p>
+            </div>
+            
+            <div class="caja">
+                <h3>Tecnologías Web</h3>
+                <p>HTML, CSS, JavaScript y frameworks modernos</p>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2>Cómo probar el diseño responsivo</h2>
+            <ul>
+                <li>Cambia el tamaño de la ventana del navegador para ver cómo se adapta el diseño</li>
+                <li>Observa cómo el texto se escala suavemente sin saltos bruscos</li>
+                <li>En pantallas grandes (más de 768px), las cajas se disponen en fila horizontal</li>
+                <li>En pantallas pequeñas (menos de 769px), las cajas se apilan en columna</li>
+                <li>El diseño utiliza unidades vw (viewport width) para el tamaño del texto</li>
+            </ul>
+            
+            <div class="code-example">
+                <pre><code>/* Contenedor flex */
+.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Para pantallas pequeñas */
+@media (max-width: 768px) {
+    .flex-container {
+        flex-direction: column;
+    }
+    .caja {
+        font-size: 4vw;
+    }
+}
+
+/* Para pantallas grandes */
+@media (min-width: 769px) {
+    .flex-container {
+        flex-direction: row;
+    }
+    .caja {
+        font-size: 2vw;
+    }
+}</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Actualizar el ancho de ventana en tiempo real
+        function updateWindowSize() {
+            document.getElementById('window-width').textContent = window.innerWidth;
+        }
+        
+        // Inicializar y agregar event listener
+        window.onload = updateWindowSize;
+        window.onresize = updateWindowSize;
+    </script>
+</body>
+</html>

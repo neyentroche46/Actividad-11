@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflexión: Diseño Adaptativo vs. Responsivo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.8rem;
+        }
+        
+        .description {
+            color: #7f8c8d;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+        
+        .comparison {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .approach {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .approach:hover {
+            transform: translateY(-5px);
+        }
+        
+        .approach-header {
+            padding: 25px;
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .adaptive .approach-header {
+            background: linear-gradient(to right, #3498db, #2980b9);
+        }
+        
+        .responsive .approach-header {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+        }
+        
+        .approach-content {
+            padding: 25px;
+        }
+        
+        .features {
+            margin: 20px 0;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .feature i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 4px;
+            min-width: 24px;
+        }
+        
+        .adaptive .feature i {
+            color: #3498db;
+        }
+        
+        .responsive .feature i {
+            color: #2ecc71;
+        }
+        
+        .reflection-section {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reflection-section h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .reflection-point {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .reflection-point:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .reflection-point h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .reflection-point h3 i {
+            margin-right: 15px;
+            background: #9b59b6;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .conclusion {
+            background: linear-gradient(to right, #9b59b6, #8e44ad);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .conclusion h2 {
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+        
+        .conclusion p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison {
+                flex-direction: column;
+            }
+            
+            .approach {
+                min-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .reflection-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Reflexión: Diseño Adaptativo vs. Responsivo</h1>
+            <p class="description">
+                Un análisis comparativo de ambos enfoques de diseño web y sus aplicaciones prácticas
+            </p>
+        </header>
+        
+        <div class="comparison">
+            <div class="approach adaptive">
+                <div class="approach-header">
+                    <h2>Diseño Adaptativo</h2>
+                </div>
+                <div class="approach-content">
+                    <h3>Características principales</h3>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-desktop"></i>
+                            <div>
+                                <h4>Puntos de ruptura fijos</h4>
+                                <p>Usa media queries con breakpoints específicos</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-arrows-alt-h"></i>
+                            <div>
+                                <h4>Cambios abruptos</h4>
+                                <p>El diseño "salta" entre diferentes layouts</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-paint-brush"></i>
+                            <div>
+                                <h4>Diseños específicos</h4>
+                                <p>Layouts optimizados para dispositivos concretos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="approach responsive">
+                <div class="approach-header">
+                    <h2>Diseño Responsivo</h2>
+                </div>
+                <div class="approach-content">
+                    <h3>Características principales</h3>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-ruler-combined"></i>
+                            <div>
+                                <h4>Fluidez continua</h4>
+                                <p>El diseño se adapta gradualmente al viewport</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <div>
+                                <h4>Unidades relativas</h4>
+                                <p>Uso de porcentajes, em, rem y vw/vh</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div>
+                                <h4>Enfoque universal</h4>
+                                <p>Mismo código para todos los dispositivos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="reflection-section">
+            <h2>Reflexión Personal</h2>
+            
+            <div class="reflection-point">
+                <h3><i class="fas fa-user"></i> Diferencias en la experiencia de usuario</h3>
+                <p>El diseño adaptativo ofrece experiencias más específicas y optimizadas para cada tipo de dispositivo, con cambios claros entre layouts que pueden resultar más familiares para usuarios acostumbrados a aplicaciones nativas. Sin embargo, estos cambios abruptos pueden resultar menos fluidos.</p>
+                <p>El diseño responsivo proporciona una experiencia más consistente y fluida, con transiciones suaves entre diferentes tamaños de pantalla. Esto crea una sensación de continuidad, aunque a veces puede sacrificar optimizaciones específicas para dispositivos concretos.</p>
+            </div>
+            
+            <div class="reflection-point">
+                <h3><i class="fas fa-chart-line"></i> Ventajas y desventajas de cada enfoque</h3>
+                <p><strong>Adaptativo:</strong></p>
+                <ul>
+                    <li><strong>Ventajas:</strong> Mayor control sobre cada layout, mejor optimización para dispositivos específicos, potencialmente mejor rendimiento en dispositivos objetivo.</li>
+                    <li><strong>Desventajas:</strong> Mantenimiento más complejo, experiencias menos fluidas entre breakpoints, puede quedar obsoleto con nuevos dispositivos.</li>
+                </ul>
+                <p><strong>Responsivo:</strong></p>
+                <ul>
+                    <li><strong>Ventajas:</strong> Mantenimiento más sencillo, fluidez en la adaptación, mejor preparación para dispositivos futuros.</li>
+                    <li><strong>Desventajas:</strong> Menor control sobre layouts específicos, puede requerir más recursos en algunos casos, compromisos de diseño entre dispositivos.</li>
+                </ul>
+            </div>
+            
+            <div class="reflection-point">
+                <h3><i class="fas fa-briefcase"></i> Casos reales de aplicación</h3>
+                <p><strong>Diseño Adaptativo:</strong> Ideal para proyectos donde se prioriza la optimización para dispositivos específicos, como aplicaciones web que buscan emular la experiencia de apps nativas, o sitios con audiencias mayoritariamente móviles o de escritorio.</p>
+                <p><strong>Diseño Responsivo:</strong> La mejor opción para la mayoría de sitios web, especialmente aquellos que buscan una presencia amplia en todo tipo de dispositivos. Perfecto para blogs, sitios corporativos, portfolios y comercios electrónicos.</p>
+                <p>En la práctica, muchos proyectos modernos utilizan un <strong>enfoque híbrido</strong>, combinando la fluidez del diseño responsivo con breakpoints estratégicos del diseño adaptativo para optimizar puntos críticos.</p>
+            </div>
+        </div>
+        
+        <div class="conclusion">
+            <h2>Conclusión</h2>
+            <p>Ambos enfoques tienen su lugar en el desarrollo web moderno. La elección entre diseño adaptativo y responsivo depende de los objetivos del proyecto, el público objetivo y los recursos disponibles. El diseño responsivo suele ser la opción más práctica para la mayoría de casos, mientras que el adaptativo brilla cuando se necesitan experiencias altamente optimizadas para dispositivos específicos.</p>
+        </div>
+    </div>
+</body>
+</html>
